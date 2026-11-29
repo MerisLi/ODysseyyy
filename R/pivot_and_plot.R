@@ -14,6 +14,7 @@
 #' different trials and averages the experimental replicates.
 #' @export
 
+
 pivot_and_plot <- function(combined_df, well_reference) {
   
   key <- makekey(well_reference)
