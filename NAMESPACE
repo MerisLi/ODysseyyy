@@ -3,6 +3,7 @@
 export(cleaner_T)
 export(makekey)
 export(pivot_and_plot)
+export(plot_summary)
 export(summarize_replicates)
 importFrom(dplyr,
   arrange,

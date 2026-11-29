@@ -10,6 +10,8 @@ utils::globalVariables(
     "n",
     "mean_OD",
     "sd_OD",
-    "se_OD"
+    "se_OD",
+    "ci_lower",
+    "ci_upper"
   )
 )
