@@ -1,3 +1,15 @@
 utils::globalVariables(
-  c(".data", "reps", "keys")
+  c(
+    ".data",
+    "reps",
+    "keys",
+    "Time_s",
+    "trial",
+    "treatment",
+    "OD",
+    "n",
+    "mean_OD",
+    "sd_OD",
+    "se_OD"
+  )
 )
