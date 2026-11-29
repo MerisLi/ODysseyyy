@@ -1,4 +1,4 @@
-#' @title Pivot longers combined dataframe 
+#' @title Joins and graphs cleaned datasets from TECAN output 
 #' @description
 #' This function is designed to pivot longer the \strong{combined} dataframe so it can be easily plotted on a graph, with `Time [s]` as the x axis
 #' and `OD` as the y axis.
