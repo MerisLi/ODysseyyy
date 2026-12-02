@@ -8,22 +8,24 @@
 #'   measurements, typically returned by summarize_replicates().
 #' @param error Character string specifying the uncertainty
 #'   bands: "none", "sd", "se", or "ci". Defaults to "none".
-#' @param time_unit Character string specifying the time units:
-#'   "hours", "minutes", or "seconds". Defaults to "hours".
+#'@param time_unit Time unit for the x-axis. One of "hours",
+#'   "minutes", or "seconds". Uses the corresponding existing
+#'   column in the input data.
 #' @param trials Optional vector of trial labels to display.
 #'   Defaults to NULL, which displays all trials.
 #' @param treatments Optional vector of treatment values to
 #'   display. Defaults to NULL, which displays all treatments.
-#' @param show_blank Logical indicating whether observations
-#'   with missing treatment values are displayed.
+#' @param show_blank Logical indicating whether the sterile controls are displayed.
 #' @param title Character string specifying the plot title.
+#' @param subtitle Character string specifying the plot subtitle.
+#' @param caption Character string specifying the plot caption
 #' @param x_label Optional character string specifying the
 #'   x-axis label. Defaults to the selected time unit.
 #' @param y_label Character string specifying the y-axis label.
 #' @param legend_title Character string specifying the legend title.
 #' @param show_points Logical indicating whether individual
 #'   summarized data points are displayed.
-#'
+#' @importFrom rlang .data
 #' @return A ggplot object displaying bacterial growth curves
 #'   with separate panels for experimental trials.
 #'
@@ -37,6 +39,8 @@
 #' @examples
 #' example_data <- data.frame(
 #'   Time_s = c(0, 3600, 7200),
+#'   Time_m = c(0, 1, 2),
+#'   Time_h = c(0, 0, 0),
 #'   trial = c("A", "A", "A"),
 #'   treatment = c(0, 0, 0),
 #'   mean_OD = c(0.1, 0.3, 0.6),
@@ -56,14 +60,24 @@ plot_summary <- function(
     trials = NULL,
     treatments = NULL,
     show_blank = TRUE,
-    title = "Bacterial Growth Curves",
+    title = NULL,
+    subtitle = NULL,
+    caption = NULL,
     x_label = NULL,
-    y_label = "Mean Optical Density",
+    y_label = "Mean OD",
     legend_title = "Treatment",
     show_points = TRUE) {
   
   error <- match.arg(error)
   time_unit <- match.arg(time_unit)
+  
+  time_cols <- c(
+    hours = "Time_h",
+    minutes = "Time_m",
+    seconds = "Time_s"
+  )
+  
+  time_col <- unname(time_cols[time_unit])
   
   # Validate input data
   if (!is.data.frame(data)) {
@@ -71,7 +85,7 @@ plot_summary <- function(
   }
   
   required_cols <- c(
-    "Time_s", "trial", "treatment", "mean_OD"
+    "Time_s", "Time_m", "Time_h", "trial", "treatment", "mean_OD"
   )
   
   error_cols <- switch(
@@ -93,7 +107,7 @@ plot_summary <- function(
     )
   }
   
-  numeric_cols <- c("Time_s", "mean_OD", error_cols)
+  numeric_cols <- c("Time_s", "Time_m", "Time_h", "mean_OD", error_cols)
   
   for (col in numeric_cols) {
     if (!is.numeric(data[[col]])) {
@@ -157,7 +171,7 @@ plot_summary <- function(
     ]
   }
   
-  # Remove blank wells if requested
+  # Remove sterile control if requested
   if (!show_blank) {
     data <- data[!is.na(data$treatment), ]
   }
@@ -166,23 +180,22 @@ plot_summary <- function(
     stop("No data remains after filtering.")
   }
   
-  # Convert time units
-  divisor <- switch(
-    time_unit,
-    hours = 3600,
-    minutes = 60,
-    seconds = 1
-  )
   
   if (is.null(x_label)) {
-    x_label <- paste0("Time (", time_unit, ")")
+    time_labels <- c(
+      hours = "h",
+      minutes = "min",
+      seconds = "s"
+    )
+    
+    x_label <- paste0("Time (", time_labels[[time_unit]], ")")
   }
   
   # Create the base plot
   p <- ggplot2::ggplot(
     data,
     ggplot2::aes(
-      x = Time_s / divisor,
+      x = .data[[time_col]],
       y = mean_OD,
       color = treatment,
       group = treatment
@@ -238,9 +251,10 @@ plot_summary <- function(
   
   # Customize plot appearance
   p +
-    ggplot2::facet_wrap(~trial) +
     ggplot2::labs(
       title = title,
+      subtitle = subtitle,
+      caption = caption,
       x = x_label,
       y = y_label,
       color = legend_title,

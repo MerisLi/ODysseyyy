@@ -29,7 +29,9 @@ use Student's t-distribution and assume independent replicates.
 }
 \examples{
 example_data <- data.frame(
-  Time_s = c(0, 0, 0),
+  Time_s = c(0, 3600, 7200),
+  Time_m = c(0, 1, 2),
+  Time_h = c(0, 0, 0),
   trial = c("F", "F", "F"),
   treatment = c(0, 0, 0),
   OD = c(0.10, 0.12, 0.14)

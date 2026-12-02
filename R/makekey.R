@@ -27,7 +27,7 @@ makekey <- function(data){
   treatment <- matched_cols[2]
   trial <- matched_cols[3]
   
-  data[[treatment]] <- factor(as.numeric(data[[treatment]]))
+  data[[treatment]] <- factor(suppressWarnings(as.numeric(data[[treatment]])))
   
   
   data <- data|>

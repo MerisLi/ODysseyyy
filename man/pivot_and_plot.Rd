@@ -2,16 +2,18 @@
 % Please edit documentation in R/pivot_and_plot.R
 \name{pivot_and_plot}
 \alias{pivot_and_plot}
-\title{Pivot longers combined dataframe}
+\title{Joins and graphs cleaned datasets from TECAN output}
 \usage{
-pivot_and_plot(combined_df)
+pivot_and_plot(combined_df, well_reference)
 }
 \arguments{
-\item{combined_df}{A combined dataframe containing measurements from initial 1.5 hour growth and overnight growth}
+\item{combined_df, well_reference}{A combined dataframe containing measurements from initial 1.5 hour growth and overnight growth
+and a dataframe that has references to what is in each well.}
 }
 \value{
 A dataframe that has been pivoted longer, containing the combined measurements, with standardized
-column names (\code{Time_m}, \code{well_ID}, and \code{OD})
+column names (\code{Time_m}, \code{well_ID}, \code{OD}, \code{treatment}, \code{trial}, etc.) as well as an initial dot plot of the
+different trials and averages the experimental replicates.
 }
 \description{
 This function is designed to pivot longer the \strong{combined} dataframe so it can be easily plotted on a graph, with \code{Time [s]} as the x axis

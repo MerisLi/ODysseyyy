@@ -11,9 +11,11 @@ plot_summary(
   trials = NULL,
   treatments = NULL,
   show_blank = TRUE,
-  title = "Bacterial Growth Curves",
+  title = NULL,
+  subtitle = NULL,
+  caption = NULL,
   x_label = NULL,
-  y_label = "Mean Optical Density",
+  y_label = "Mean OD",
   legend_title = "Treatment",
   show_points = TRUE
 )
@@ -25,8 +27,9 @@ measurements, typically returned by summarize_replicates().}
 \item{error}{Character string specifying the uncertainty
 bands: "none", "sd", "se", or "ci". Defaults to "none".}
 
-\item{time_unit}{Character string specifying the time units:
-"hours", "minutes", or "seconds". Defaults to "hours".}
+\item{time_unit}{Time unit for the x-axis. One of "hours",
+"minutes", or "seconds". Uses the corresponding existing
+column in the input data.}
 
 \item{trials}{Optional vector of trial labels to display.
 Defaults to NULL, which displays all trials.}
@@ -34,10 +37,13 @@ Defaults to NULL, which displays all trials.}
 \item{treatments}{Optional vector of treatment values to
 display. Defaults to NULL, which displays all treatments.}
 
-\item{show_blank}{Logical indicating whether observations
-with missing treatment values are displayed.}
+\item{show_blank}{Logical indicating whether the sterile controls are displayed.}
 
 \item{title}{Character string specifying the plot title.}
+
+\item{subtitle}{Character string specifying the plot subtitle.}
+
+\item{caption}{Character string specifying the plot caption}
 
 \item{x_label}{Optional character string specifying the
 x-axis label. Defaults to the selected time unit.}
@@ -68,6 +74,8 @@ blank wells and displayed in gray.
 \examples{
 example_data <- data.frame(
   Time_s = c(0, 3600, 7200),
+  Time_m = c(0, 1, 2),
+  Time_h = c(0, 0, 0),
   trial = c("A", "A", "A"),
   treatment = c(0, 0, 0),
   mean_OD = c(0.1, 0.3, 0.6),
