@@ -19,7 +19,9 @@
 #'
 #' @examples
 #' example_data <- data.frame(
-#'   Time_s = c(0, 0, 0),
+#'   Time_s = c(0, 3600, 7200),
+#'   Time_m = c(0, 1, 2),
+#'   Time_h = c(0, 0, 0),
 #'   trial = c("F", "F", "F"),
 #'   treatment = c(0, 0, 0),
 #'   OD = c(0.10, 0.12, 0.14)
@@ -35,7 +37,7 @@ summarize_replicates <- function(data) {
   }
   
   # Check for required columns
-  required_cols <- c("Time_s", "trial", "treatment", "OD")
+  required_cols <- c("Time_s", "Time_m", "Time_h", "trial", "treatment", "OD")
   
   if (!all(required_cols %in% names(data))) {
     stop("Input is missing required columns.")
@@ -48,7 +50,7 @@ summarize_replicates <- function(data) {
   
   # Calculate summary statistics
   data |>
-    dplyr::group_by(Time_s, trial, treatment) |>
+    dplyr::group_by(Time_h, trial, treatment) |>
     dplyr::summarise(
       n = sum(!is.na(OD)),
       mean_OD = if (n > 0) mean(OD, na.rm = TRUE) else NA_real_,

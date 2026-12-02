@@ -4,6 +4,8 @@ utils::globalVariables(
     "reps",
     "keys",
     "Time_s",
+    "Time_m",
+    "Time_h",
     "trial",
     "treatment",
     "OD",
