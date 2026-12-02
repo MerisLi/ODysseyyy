@@ -40,4 +40,5 @@ pivot_and_plot <- function(combined_df, well_reference) {
     stats::na.omit() |>
     dplyr::mutate(Time_m = round(Time_s/60,1),
                   Time_h = round(Time_m/60,1))
+
 }
