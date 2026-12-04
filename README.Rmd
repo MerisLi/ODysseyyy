@@ -1,0 +1,58 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# ODysseyyy
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+The goal of ODysseyyy is to take the raw inputs of the TECAN Spark® Plate Reader, clean up the dataset, and plot the OD over time of each well or replicate.
+
+
+## Installation
+
+You can install the development version of dataEditor from [GitHub](https://github.com/) with:
+
+``` r
+# install.packages("pak")
+pak::pak("MerisLi/ODysseyyy")
+```
+
+
+## Example
+
+This is a basic example which shows you how to solve a common problem:
+
+```{r example}
+library(ODysseyyy)
+## basic example code
+df_cleaned <- cleaner_T(NewTECAN_rawOutput_List)
+
+well_reference <- readxl::read_xlsx(
+  "data-raw/well_reference_SAMPLE.xlsx"
+)
+
+usethis::use_data(
+  well_reference,
+  overwrite = TRUE
+)
+
+pivot_and_plot(combined_df, well_reference)
+
+summarize_replicates(df_with_key)
+
+plot_summary(df_with_key)
+```
+
