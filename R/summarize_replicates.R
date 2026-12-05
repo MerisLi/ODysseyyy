@@ -52,6 +52,8 @@ summarize_replicates <- function(data) {
   data |>
     dplyr::group_by(Time_h, trial, treatment) |>
     dplyr::summarise(
+      Time_m = dplyr::first(Time_m),
+      Time_s = dplyr::first(Time_s),
       n = sum(!is.na(OD)),
       mean_OD = if (n > 0) mean(OD, na.rm = TRUE) else NA_real_,
       min_OD = if (n > 0) min(OD, na.rm = TRUE) else NA_real_,

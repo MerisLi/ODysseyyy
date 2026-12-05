@@ -66,28 +66,33 @@ plot_summary <- function(
     x_label = NULL,
     y_label = "Mean OD",
     legend_title = "Treatment",
-    show_points = TRUE) {
+    show_points = TRUE){
   
   error <- match.arg(error)
   time_unit <- match.arg(time_unit)
   
-  time_cols <- c(
+  time_col <- c(
     hours = "Time_h",
     minutes = "Time_m",
     seconds = "Time_s"
   )
   
-  time_col <- unname(time_cols[time_unit])
-  
+  time_col <- unname(time_col[[time_unit]])
+
   # Validate input data
   if (!is.data.frame(data)) {
     stop("Input must be a data frame.")
   }
   
+  if (is.null(title) || !nzchar(trimws(title))) {
+    warning(
+      "No title provided. The plot will be generated without a title.",
+      call. = FALSE
+    )}
+  
   required_cols <- c(
     "Time_s", "Time_m", "Time_h", "trial", "treatment", "mean_OD"
   )
-  
   error_cols <- switch(
     error,
     none = character(0),
@@ -250,24 +255,32 @@ plot_summary <- function(
   }
   
   # Customize plot appearance
-  p +
+  p <- p +
     ggplot2::labs(
       title = title,
       subtitle = subtitle,
       caption = caption,
       x = x_label,
       y = y_label,
-      color = legend_title,
-      fill = legend_title
+      color = legend_title
     ) +
     ggplot2::scale_color_manual(
       values = palette,
       na.value = "grey50"
-    ) +
-    ggplot2::scale_fill_manual(
-      values = palette,
-      na.value = "grey50"
-    ) +
+    )
+  
+  # Add fill scale only when error bands are requested
+  if (error != "none") {
+    p <- p +
+      ggplot2::labs(fill = legend_title) +
+      ggplot2::scale_fill_manual(
+        values = palette,
+        na.value = "grey50"
+      )
+  }
+  
+  # Apply theme
+  p +
     ggplot2::theme_minimal() +
     ggplot2::theme(
       plot.title = ggplot2::element_text(

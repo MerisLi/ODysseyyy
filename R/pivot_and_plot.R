@@ -27,7 +27,7 @@ pivot_and_plot <- function(combined_df, well_reference) {
     dplyr::mutate(Time_m = round(Time_s/60,1),
                   Time_h = round(Time_m/60,1)) |>
     dplyr::group_by(Time_m, treatment, trial) |>
-    dplyr::summarise(mean_OD = mean(OD))
+    dplyr::mutate(mean_OD = mean(OD))
   
   rough_plot <- ggplot2::ggplot(df_with_key, 
                                 ggplot2::aes(x = Time_m, y = mean_OD, color = treatment)) +
@@ -36,4 +36,5 @@ pivot_and_plot <- function(combined_df, well_reference) {
     ggplot2::facet_wrap(~ trial)
   
   print(rough_plot)
+  return(df_with_key)
 }
