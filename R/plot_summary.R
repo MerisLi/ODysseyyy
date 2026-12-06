@@ -1,6 +1,7 @@
-#' Plot summarized bacterial growth curves
+#' @title Plot summarized bacterial growth curves
 #'
-#' Visualizes mean optical density over time for different
+#' @description
+#' Visualizes mean optical density (OD) over time for different
 #' experimental trials and treatments, with optional
 #' uncertainty bands and customizable plot appearance.
 #'
@@ -8,7 +9,7 @@
 #'   measurements, typically returned by summarize_replicates().
 #' @param error Character string specifying the uncertainty
 #'   bands: "none", "sd", "se", or "ci". Defaults to "none".
-#'@param time_unit Time unit for the x-axis. One of "hours",
+#' @param time_unit Time unit for the x-axis. One of "hours",
 #'   "minutes", or "seconds". Uses the corresponding existing
 #'   column in the input data.
 #' @param trials Optional vector of trial labels to display.

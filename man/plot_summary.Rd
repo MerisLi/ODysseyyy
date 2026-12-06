@@ -60,7 +60,7 @@ A ggplot object displaying bacterial growth curves
 with separate panels for experimental trials.
 }
 \description{
-Visualizes mean optical density over time for different
+Visualizes mean optical density (OD) over time for different
 experimental trials and treatments, with optional
 uncertainty bands and customizable plot appearance.
 }

@@ -1,10 +1,11 @@
-#' Summarize replicate optical density measurements
+#' @title Summarize replicate optical density measurements
 #'
-#' Calculates descriptive statistics for optical density measurements
-#' grouped by time, experimental trial, and treatment.
+#' @description
+#' Calculates descriptive statistics for optical density (OD)
+#' measurements grouped by time, experimental trial, and treatment.
 #'
-#' @param data A data frame containing Time_s, trial, treatment,
-#'   and numeric OD columns.
+#' @param data A data frame containing Time_s, Time_m, Time_h,
+#'   trial, treatment, and numeric OD columns.
 #'
 #' @return A tibble containing the number of valid replicates,
 #'   mean, minimum, maximum, standard deviation, standard error,
@@ -20,8 +21,8 @@
 #' @examples
 #' example_data <- data.frame(
 #'   Time_s = c(0, 3600, 7200),
-#'   Time_m = c(0, 1, 2),
-#'   Time_h = c(0, 0, 0),
+#'   Time_m = c(0, 60, 120),
+#'   Time_h = c(0, 1, 2),
 #'   trial = c("F", "F", "F"),
 #'   treatment = c(0, 0, 0),
 #'   OD = c(0.10, 0.12, 0.14)
