@@ -25,7 +25,8 @@ Imports:
     stats,
     ggplot2,
     tidyr,
-    rlang
+    rlang,
+    tidyselect
 Depends: 
     R (>= 3.5)
 LazyData: true
