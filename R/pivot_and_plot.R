@@ -7,33 +7,41 @@
 #' @importFrom dplyr full_join mutate group_by summarise 
 #' @importFrom ggplot2 ggplot aes geom_point scale_color_viridis_d facet_wrap
 #' @importFrom rlang .data
-#' @param combined_df,well_reference A combined dataframe containing measurements from initial 1.5 hour growth and overnight growth
+#' @importFrom stringr str_wrap
+#' @param df_cleaned,well_reference A combined dataframe containing measurements from initial 1.5 hour growth and overnight growth
 #' and a dataframe that has references to what is in each well.
 #' @returns A dataframe that has been pivoted longer, containing the combined measurements, with standardized 
-#' column names (`Time_m`, `well_ID`, `OD`, `treatment`, `trial`, etc.) as well as an initial dot plot of the
+#' column names (`Time_h`, `well_ID`, `OD`, `treatment`, `trial`, etc.) as well as an initial dot plot of the
 #' different trials and averages the experimental replicates.
 #' @export
 
 
-pivot_and_plot <- function(combined_df, well_reference) {
+pivot_and_plot <- function(df_cleaned, well_reference) {
   
   key <- makekey(well_reference)
   
-  long_df <- tidyr::pivot_longer(combined_df, cols = -1, names_to = "well_ID", values_to = "OD")
+  long_df <- tidyr::pivot_longer(df_cleaned, cols = -1, names_to = "well_ID", values_to = "OD")
   
   df_with_key <- dplyr::full_join(long_df, key)
   df_with_key <- df_with_key |>
-    stats::na.omit() |>
     dplyr::mutate(Time_m = round(Time_s/60,1),
                   Time_h = round(Time_m/60,1)) |>
-    dplyr::group_by(Time_m, treatment, trial) |>
+    dplyr::group_by(Time_h, trial, treatment) |>
     dplyr::mutate(mean_OD = mean(OD))
   
   rough_plot <- ggplot2::ggplot(df_with_key, 
                                 ggplot2::aes(x = Time_m, y = mean_OD, color = treatment)) +
     ggplot2::geom_point() +
-    ggplot2::scale_color_viridis_d(option = "turbo") +
-    ggplot2::facet_wrap(~ trial)
+    ggplot2::scale_color_viridis_d(option = "turbo",
+                                   na.value = "grey50") +
+    ggplot2::facet_wrap(~ trial)+
+    ggplot2:: labs(
+     title="Snapshot",
+     x="Time: min",
+     y="Mean OD",
+     color="Treatments",
+     caption = stringr::str_wrap("Growth control ~ 0; Blank ~ NA")
+    )
   
   print(rough_plot)
   return(df_with_key)

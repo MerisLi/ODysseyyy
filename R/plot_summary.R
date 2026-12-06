@@ -63,7 +63,7 @@ plot_summary <- function(
     show_blank = TRUE,
     title = NULL,
     subtitle = NULL,
-    caption = NULL,
+    caption = stringr::str_wrap("Growth control ~ 0; Blank ~ NA"),
     x_label = NULL,
     y_label = "Mean OD",
     legend_title = "Treatment",
@@ -90,6 +90,13 @@ plot_summary <- function(
       "No title provided. The plot will be generated without a title.",
       call. = FALSE
     )}
+  
+  if (is.null(trials)) {
+    warning(
+      "No trials specified. The plot will be generated using all available trials.",
+      call. = FALSE
+    )
+  }
   
   required_cols <- c(
     "Time_s", "Time_m", "Time_h", "trial", "treatment", "mean_OD"
