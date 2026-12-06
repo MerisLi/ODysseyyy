@@ -44,7 +44,6 @@ data("well_reference") ##This is a dataframe for demonstration.
 
 #Step5: Call `pivot_and_plot` to join the key to the cleaned dataframe and turn it to a easy-to-plot style. It will also generate rough plots of each experimental group (trial).
 df_with_key<-pivot_and_plot(df_cleaned, well_reference) 
-#> Joining with `by = join_by(well_ID)`
 ```
 
 <img src="man/figures/README-example-1.png" alt="" width="100%" />
@@ -56,9 +55,15 @@ df_with_key<-pivot_and_plot(df_cleaned, well_reference)
 df_summ<-summarize_replicates(df_with_key)
 
 #Step7: Use `plot_summary` to visualize the average OD across replicates. You may at least define the experimental group (trial) and the title of the plot. 
-sample_p<- plot_summary(df_summ, trials = "F", title = "date_strain_treatment_Kiling Curve_SAMPLE")
+plot_summary(df_summ, trials = "F", title = "date_strain_treatment_Kiling Curve_SAMPLE")
+```
+
+<img src="man/figures/README-example-2.png" alt="" width="100%" />
+
+``` r
 
 #Step8: Save your plot with `save_plot`. The dimensions and resolution are all set.
 ##If you want to save the plot to your current working directory, you don't need to add file path to the file name, just using "plot_name.png".
-save_plot("date_strain_plot_name.png", plot=sample_p)
+sample_p<- plot_summary(df_summ, trials = "F", title = "date_strain_treatment_Kiling Curve_SAMPLE")
+save_plot("./plot/date_strain_name_SAMPLE.png", plot=sample_p)
 ```
