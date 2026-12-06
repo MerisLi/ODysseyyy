@@ -13,7 +13,7 @@ plot_summary(
   show_blank = TRUE,
   title = NULL,
   subtitle = NULL,
-  caption = NULL,
+  caption = stringr::str_wrap("Growth control ~ 0; Blank ~ NA"),
   x_label = NULL,
   y_label = "Mean OD",
   legend_title = "Treatment",

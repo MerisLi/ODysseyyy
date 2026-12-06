@@ -4,6 +4,7 @@ export(cleaner_T)
 export(makekey)
 export(pivot_and_plot)
 export(plot_summary)
+export(save_plot)
 export(summarize_replicates)
 importFrom(dplyr,
   arrange,
@@ -25,4 +26,5 @@ importFrom(ggplot2,
 )
 importFrom(rlang,.data)
 importFrom(stats,na.omit)
+importFrom(stringr,str_wrap)
 importFrom(tidyr,pivot_longer)

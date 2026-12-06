@@ -4,15 +4,15 @@
 \alias{pivot_and_plot}
 \title{Joins and graphs cleaned datasets from TECAN output}
 \usage{
-pivot_and_plot(combined_df, well_reference)
+pivot_and_plot(df_cleaned, well_reference)
 }
 \arguments{
-\item{combined_df, well_reference}{A combined dataframe containing measurements from initial 1.5 hour growth and overnight growth
+\item{df_cleaned, well_reference}{A combined dataframe containing measurements from initial 1.5 hour growth and overnight growth
 and a dataframe that has references to what is in each well.}
 }
 \value{
 A dataframe that has been pivoted longer, containing the combined measurements, with standardized
-column names (\code{Time_m}, \code{well_ID}, \code{OD}, \code{treatment}, \code{trial}, etc.) as well as an initial dot plot of the
+column names (\code{Time_h}, \code{well_ID}, \code{OD}, \code{treatment}, \code{trial}, etc.) as well as an initial dot plot of the
 different trials and averages the experimental replicates.
 }
 \description{
