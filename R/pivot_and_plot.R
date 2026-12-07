@@ -27,13 +27,14 @@ pivot_and_plot <- function(df_cleaned, well_reference) {
   df_with_key <- df_with_key |>
     dplyr::mutate(Time_m = round(Time_s/60,1),
                   Time_h = round(Time_m/60,1)) |>
-    dplyr::group_by(Time_h, trial, treatment) |>
+    dplyr::group_by(Time_s, trial, treatment) |>
     dplyr::mutate(mean_OD = mean(OD, na.rm = TRUE)) |>
     select(Time_h, Time_m, tidyselect::everything())
   
   rough_plot <- ggplot2::ggplot(df_with_key, 
                                 ggplot2::aes(x = Time_m, y = mean_OD, color = treatment)) +
     ggplot2::geom_point() +
+    ggplot2::geom_line() +
     ggplot2::scale_color_viridis_d(option = "turbo",
                                    na.value = "grey50") +
     ggplot2::facet_wrap(~ trial)+
