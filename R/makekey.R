@@ -44,15 +44,17 @@ makekey <- function(data){
       ))
 
   
-  data <- data|>
-    select(.data[[well_ID]], 
-           .data[[trial]], 
-           .data[[treatment]],
-           reps,
-           keys)|>
-    rename(well_ID = .data[[well_ID]],
-           trial = .data[[trial]],
-           treatment = .data[[treatment]])
+  data <- data |>
+    select(
+      all_of(c(well_ID, trial, treatment)),
+      reps,
+      keys
+    ) |>
+    rename(
+      well_ID = all_of(well_ID),
+      trial = all_of(trial),
+      treatment = all_of(treatment)
+    )
   
   
   return(data)
