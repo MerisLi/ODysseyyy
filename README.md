@@ -40,5 +40,12 @@ df_cleaned <- cleaner_T(NewTECAN_rawOutput_List)
 <figcaption aria-hidden="true">Raw Data</figcaption>
 </figure>
 
-![Clean Data](example/data_cleaned.png) ![Analyzable
-Data](example/data_analyzable.png)
+<figure>
+<img src="example/data_cleaned.png" alt="Clean Data" />
+<figcaption aria-hidden="true">Clean Data</figcaption>
+</figure>
+
+<figure>
+<img src="example/data_analyzable.png" alt="Analyzable Data" />
+<figcaption aria-hidden="true">Analyzable Data</figcaption>
+</figure>
