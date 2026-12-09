@@ -35,7 +35,7 @@ data("NewTECAN_rawOutput_List")
 df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
 ```
 
-\###Raw Data
+\### Raw Data
 
 ``` r
 data("NewTECAN_rawOutput_List") ##This is a list of data frames from every kinetic cycle.
@@ -46,7 +46,7 @@ data("NewTECAN_rawOutput_List") ##This is a list of data frames from every kinet
 <figcaption aria-hidden="true">Raw output sample</figcaption>
 </figure>
 
-\###Clean Data with `cleaner_T`
+\### Clean Data with `cleaner_T`
 
 ``` r
 df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
@@ -59,7 +59,7 @@ alt="All cycles are combined to a single data fram" />
 fram</figcaption>
 </figure>
 
-\###Add keys, pivot it longer, and generate a rough plot with
+\### Add keys, pivot it longer, and generate a rough plot with
 `pivot_and_plot`
 
 ``` r
