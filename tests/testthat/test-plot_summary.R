@@ -30,7 +30,7 @@ test_that("plot_summary returns a ggplot with correct labels", {
 
 
 test_that("plot_summary validates input and required columns", {
-  df <- make_summary_data()
+  df <- sample_data
   
   expect_error(
     plot_summary(list()),
