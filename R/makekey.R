@@ -46,14 +46,14 @@ makekey <- function(data){
   
   data <- data |>
     select(
-      all_of(c(well_ID, trial, treatment)),
+      tidyselect::all_of(c(well_ID, trial, treatment)),
       reps,
       keys
     ) |>
     rename(
-      well_ID = all_of(well_ID),
-      trial = all_of(trial),
-      treatment = all_of(treatment)
+      well_ID = tidyselect::all_of(well_ID),
+      trial = tidyselect::all_of(trial),
+      treatment = tidyselect::all_of(treatment)
     )
   
   
