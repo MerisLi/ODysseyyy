@@ -44,8 +44,5 @@ df_cleaned <- cleaner_T(NewTECAN_rawOutput_List)
 ![Raw Data](example/data_raw.png)
 
 ![Clean Data](example/data_cleaned.png)
-<<<<<<< HEAD
-=======
 
->>>>>>> 7abb535 (upload vignette; revise README; all passed the CMD check)
 ![Analyzable Data](example/data_analyzable.png)
