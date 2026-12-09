@@ -35,17 +35,41 @@ data("NewTECAN_rawOutput_List")
 df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
 ```
 
-<figure>
-<img src="example/data_raw.png" alt="Raw Data" />
-<figcaption aria-hidden="true">Raw Data</figcaption>
-</figure>
+\###Raw Data
+
+``` r
+data("NewTECAN_rawOutput_List") ##This is a list of data frames from every kinetic cycle.
+```
 
 <figure>
-<img src="example/data_cleaned.png" alt="Clean Data" />
-<figcaption aria-hidden="true">Clean Data</figcaption>
+<img src="example/data_raw.png" alt="Raw output sample" />
+<figcaption aria-hidden="true">Raw output sample</figcaption>
 </figure>
 
+\###Clean Data with `cleaner_T`
+
+``` r
+df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
+```
+
 <figure>
-<img src="example/data_analyzable.png" alt="Analyzable Data" />
-<figcaption aria-hidden="true">Analyzable Data</figcaption>
+<img src="example/data_cleaned.png"
+alt="All cycles are combined to a single data fram" />
+<figcaption aria-hidden="true">All cycles are combined to a single data
+fram</figcaption>
+</figure>
+
+\###Add keys, pivot it longer, and generate a rough plot with
+`pivot_and_plot`
+
+``` r
+data("well_reference") #Make your key in Excel
+df_with_key<-pivot_and_plot(df_cleaned, well_reference) #Now your data is in an analyzable format!!  
+```
+
+<img src="man/figures/README-unnamed-chunk-4-1.png" alt="" width="100%" />
+
+<figure>
+<img src="example/data_analyzable.png" alt="Analyzable data" />
+<figcaption aria-hidden="true">Analyzable data</figcaption>
 </figure>
