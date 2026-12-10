@@ -45,7 +45,7 @@ pak::pak("MerisLi/ODysseyyy")
 
 - **plot_summary(summarized_data)** : The function takes summarized optical density measurements and generates customizable growth curves using ggplot2. It visualizes changes in mean optical density over time while distinguishing between experimental treatments and trials. Researchers can select specific experimental groups, adjust measurement time units, control the inclusion of blank measurements, and choose whether to display variability using standard deviation, standard error, or confidence intervals. The function also supports customization of plot titles, subtitles, axis labels, and captions. By returning a ggplot object, it allows users to further modify the visualization according to their analytic or presentation needs. This function is designed to bridge statistical analysis and scientific communication by transforming summarized experimental measurements into interpretable figures.
 
-- **save_plot(plot_summary_data)** : The function provides a convenient way to export visualizations generated during the experimental data-analysis workflow. It allows researchers to save their plots at a fixed dimension (9:6) and resolution (300 dpi) that is suitable versatile use (e.g. laboratory reports, research presentations, scientific posters, manuscripts). This function helps complete the analytic pipeline by converting the final visualization into a reusable output. 
+- **save_plot(plot_summary_data)** : The function provides a convenient way to export visualizations generated during the experimental data-analysis workflow. It allows researchers to save their plots at a fixed dimension (9:6) and resolution (300 dpi) that is suitable for versatile use (e.g. laboratory reports, research presentations, scientific posters, manuscripts). This function helps complete the analytic pipeline by converting the final visualization into a reusable output. 
 
 
 ## Example
@@ -57,7 +57,7 @@ data("NewTECAN_rawOutput_List")
 df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
 ```
 
-###Raw Data
+### Raw Data
 
 ```{r}
 data("NewTECAN_rawOutput_List") ##This is a list of data frames from every kinetic cycle.
@@ -65,15 +65,15 @@ data("NewTECAN_rawOutput_List") ##This is a list of data frames from every kinet
 
 ![Raw output sample](example/data_raw.png)
 
-###Clean Data with `cleaner_T`
+### Clean Data with `cleaner_T`
 
 ```{r}
 df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
 ```
 
-![All cycles are combined to a single data fram](example/data_cleaned.png)
+![All cycles are combined to a single data frame](example/data_cleaned.png)
 
-###Add keys, pivot it longer, and generate a rough plot with `pivot_and_plot`
+### Add keys, pivot it longer, and generate a rough plot with `pivot_and_plot`
 
 ```{r}
 data("well_reference") #Make your key in Excel

@@ -94,7 +94,7 @@ pak::pak("MerisLi/ODysseyyy")
 - **save_plot(plot_summary_data)** : The function provides a convenient
   way to export visualizations generated during the experimental
   data-analysis workflow. It allows researchers to save their plots at a
-  fixed dimension (9:6) and resolution (300 dpi) that is suitable for 
+  fixed dimension (9:6) and resolution (300 dpi) that is suitable for
   versatile use (e.g. laboratory reports, research presentations,
   scientific posters, manuscripts). This function helps complete the
   analytic pipeline by converting the final visualization into a
@@ -128,8 +128,8 @@ df_cleaned <- cleaner_T(NewTECAN_rawOutput_List)
 
 <figure>
 <img src="example/data_cleaned.png"
-alt="All cycles are combined into a single data frame" />
-<figcaption aria-hidden="true">All cycles are combined into a single data
+alt="All cycles are combined to a single data frame" />
+<figcaption aria-hidden="true">All cycles are combined to a single data
 frame</figcaption>
 </figure>
 
