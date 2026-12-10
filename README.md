@@ -47,8 +47,8 @@ pak::pak("MerisLi/ODysseyyy")
   be combined with the cleaned optical density measurements.
   Establishing these relationships allows researchers to distinguish
   between experimental groups, identify replicates, and compare growth
-  under different treatment conditions. **Calling it is OPTIONAL** as it
-  is a built-in function in`pivot_and_plot()`.
+  under different treatment conditions. **Calling makekey() is
+  OPTIONAL** as it is a built-in function in`pivot_and_plot()`.
 
 - **pivot_and_plot(cleaned_data, well_reference)**: The function
   combines cleaned TECAN measurements with the corresponding
