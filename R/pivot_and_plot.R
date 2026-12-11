@@ -14,6 +14,11 @@
 #' @returns A dataframe that has been pivoted longer, containing the combined measurements, with standardized 
 #' column names (`Time_h`, `well_ID`, `OD`, `treatment`, `trial`, etc.) as well as an initial dot plot of the
 #' different trials and averages the experimental replicates.
+#' @examples
+#' data("NewTECAN_rawOutput_List")
+#' data("well_reference")
+#' df_cleaned <- cleaner_T(NewTECAN_rawOutput_List)
+#' pivot_and_plot(df_cleaned, well_reference)
 #' @export
 
 
