@@ -18,40 +18,50 @@ knitr::opts_chunk$set(
 library(ODysseyyy)
 ```
 
-
 # This is an example workflow:
+
+Step 1: Copy and paste the area containing data (ie. only the well columns, excluding the plate maps, method, etc.) in the raw output into a new Excel worksheet. If you're using the TECAN Spark® and having multiple measurements (=kinetic loops), each measurement should be saved in a separate Excel worksheet, as they are displayed in separate tables in the raw output.
+
+Step 2: Use `readxl::read_xlsx(path, sheet="_")` to import the dataframe. If there are multiple measurements, save the sheets into a list using list(first_1.5h, second_15h).
 
 ```{r example}
 library(ODysseyyy)
 
-#Step1: Copy and paste the area containing data (ie. only the well columns, excluding the plate maps, method, etc.) in the raw output into a new Excel worksheet.
-
-##If you're using the NEW TECAN and having multiple measurements (=kinetic loops), each measurement should be saved in a seperate Excel worksheet, as they are displayed in separate tables in the raw output. 
-
-#Step2: Use readxl::read_xlsx(path, sheet="_") to import the dataframe. If there are multiple measurements, save the sheets into a list using list(first_1.5h, second_15h).
-
 data("NewTECAN_rawOutput_List") ##This is a list for demonstration.
+```
 
-#Step3: Clean the dataframe with `cleaner_T. No matter how many measurements you have, this function will return a single dataframe containing the all measurements with standardized time stamps and data format.
+Step 3: Clean the dataframe with `cleaner_T`. No matter how many measurements you have, this function will return a single dataframe containing the all measurements with standardized time stamps and data format.
+
+```{r example}
 df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
+```
 
-#Step4: Create your well reference in Excel and import it with readxl::read_xlsx().
+Step 4: Create your well reference in Excel and import it with `readxl::read_xlsx()`.
+
+```{r example}
 data("well_reference") ##This is a dataframe for demonstration.
+```
 
-#Step5: Call `pivot_and_plot` to join the key to the cleaned dataframe and turn it to a easy-to-plot style. It will also generate rough plots of each experimental group (trial).
-df_with_key<-pivot_and_plot(df_cleaned, well_reference) 
-##The function has a built-in `makekey()` function. You can also call it to save the key separately. Run: key<-makekey(well_reference).
+Step 5: Call `pivot_and_plot` to join the key to the cleaned dataframe and turn it to a easy-to-plot style. It will also generate rough plots of each experimental group (trial). `df_with_key<-pivot_and_plot(df_cleaned, well_reference)` The function has a built-in `makekey()` function. You can also call it to save the key separately. Run: `key<-makekey(well_reference)`.
 
-#Step6: Summarize the average OD across replicates with `summarize_replicates`.
+Step 6: Summarize the average OD across replicates with `summarize_replicates`.
+
+```{r example}
 df_summ<-summarize_replicates(df_with_key)
+```
 
-#Step7: Use `plot_summary` to visualize the average OD across replicates. You may at least define the experimental group (trial) and the title of the plot. 
+Step 7: Use `plot_summary` to visualize the average OD across replicates. You may at least define the experimental group (trial) and the title of the plot.
+
+```{r example}
 plot_summary(df_summ, trials = "F", title = "date_strain_treatment_Kiling Curve_SAMPLE")
+```
 
-#Step8: Save your plot with `save_plot`. The dimensions and resolution are all set.
-##If you want to save the plot to your current working directory, you don't need to add file path to the file name, just using "plot_name.png".
+Step 8: Save your plot with `save_plot`. The dimensions and resolution are all set. If you want to save the plot to your current working directory, you don't need to add file path to the file name, just using "plot_name.png".
+
+```{r example}
 sample_p<- plot_summary(df_summ, trials = "F", title = "date_strain_treatment_Kiling Curve_SAMPLE")
 
-#save_plot("/path/.png", plot=sample_p)
+save_plot("/path/.png", plot=sample_p)
 ```
-![Sample plot](date_strain_name_SAMPLE.png)
+
+![](date_strain_name_SAMPLE.png)

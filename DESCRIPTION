@@ -1,5 +1,5 @@
 Package: ODysseyyy
-Title: What the Package Does (One Line, Title Case)
+Title: Quick data cleaning and visualization of the TECAN Spark® and the TECAN Infinite® M1000 plate reader's raw datafile.
 Version: 0.0.0.9000
 Authors@R: 
      c(
@@ -13,7 +13,7 @@ Authors@R:
                email = "sanchal@smith.edu",
                role = "aut")
     )
-Description: Tools for organizing, editing, and processing 96-well microplate experimental data.
+Description: Functions to streamline the organizing, editing, and processing raw data output from the TECAN Spark® and the TECAN Infinite® M1000 plate reader.
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
