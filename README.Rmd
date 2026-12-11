@@ -17,6 +17,8 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/MerisLi/ODysseyyy/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MerisLi/ODysseyyy/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/MerisLi/ODysseyyy/graph/badge.svg)](https://app.codecov.io/gh/MerisLi/ODysseyyy)
 <!-- badges: end -->
 
 The goal of ODysseyyy is to take the raw outputs of the TECAN Spark® (NEW) and TECAN Infinite® M1000 (OLD) Plate Reader, clean up the dataset, and plot the OD over time of each well or replicate.
