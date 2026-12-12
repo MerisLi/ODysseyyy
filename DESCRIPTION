@@ -1,5 +1,5 @@
 Package: ODysseyyy
-Title: Quick data cleaning and visualization of the TECAN Spark® and the TECAN Infinite® M1000 plate reader's raw datafile.
+Title: Quick data cleaning and visualization of the TECAN Spark® and the TECAN Infinite® M1000 plate reader's raw datafile
 Version: 0.0.0.9000
 Authors@R: 
      c(
