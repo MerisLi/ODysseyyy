@@ -48,3 +48,13 @@ jobs:
         with:
           upload-snapshots: true
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
+          
+      - name: Generate coverage report
+        run: |
+          Rscript -e 'cov <- covr::package_coverage(); covr::to_cobertura(cov, filename = "coverage.xml")'
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
