@@ -103,10 +103,7 @@ pak::pak("MerisLi/ODysseyyy")
 ## Example
 
 ``` r
-library(ODysseyyy)
-
-data("NewTECAN_rawOutput_List")
-df_cleaned <- cleaner_T(NewTECAN_rawOutput_List) 
+library(ODysseyyy) 
 ```
 
 ### Raw Data
