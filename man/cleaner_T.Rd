@@ -12,6 +12,7 @@ or a \strong{single dataframe} containing the raw output of the old TECAN.}
 }
 \value{
 A dataframe containing the all measurements, with standardized time stamps - \code{Time_s}and the well ID columns.
+Overflow readings and measurements following detected abnormal OD spikes are represented as \code{NA}.
 }
 \description{
 This function is designed to clean-up the output of \strong{TECAN}
@@ -19,6 +20,8 @@ This function is designed to clean-up the output of \strong{TECAN}
 \item Adjusts time stamps to maintain continuity across consecutive measurements
 \item Standardizes the column names of the original spreadsheet.
 \item For output of the new TECAN: combines measurements from multiple kinetic runs into a single continuous dataframe by stacking the input dataframes in their original order.
+\item Converts overflow readings ("OVER") to \code{NA}.
+\item Detects abnormal OD spikes (increases greater than 1.0 between consecutive measurements), marks subsequent readings in affected
 }
 }
 \examples{
