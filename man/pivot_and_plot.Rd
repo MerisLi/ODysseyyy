@@ -19,3 +19,9 @@ different trials and averages the experimental replicates.
 This function is designed to pivot longer the \strong{combined} dataframe so it can be easily plotted on a graph, with \code{Time [s]} as the x axis
 and \code{OD} as the y axis.
 }
+\examples{
+data("NewTECAN_rawOutput_List")
+data("well_reference")
+df_cleaned <- cleaner_T(NewTECAN_rawOutput_List)
+pivot_and_plot(df_cleaned, well_reference)
+}

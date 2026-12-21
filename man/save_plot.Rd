@@ -17,3 +17,12 @@ Saves the plot in a standardized format to the designated path.
 \description{
 Save a ggplot object with dimensions of 9 × 6 inches and a resolution of 300 dpi.
 }
+\details{
+Users may save the plotting result as a ggplot object (e.g., \code{sample_p}) first, then call
+\code{save_plot()} on that object and define the saving path as the filename.
+}
+\examples{
+\dontrun{
+save_plot("/path/plot_name.png", plot = sample_p)
+}
+}

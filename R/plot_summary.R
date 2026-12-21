@@ -142,17 +142,10 @@ plot_summary <- function(
   
   # Define a high-contrast color palette
   palette <- c(
-    "#0072B2",
-    "#D55E00",
-    "#009E73",
-    "#CC79A7",
-    "#E69F00",
-    "#6A3D9A",
-    "#56B4E9",
-    "#A65628",
-    "#E41A1C",
-    "#1B7837",
-    "#252525"
+    "#E6194B", "#3CB44B", "#4363D8", "#F58231",
+    "#911EB4", "#42D4F4", "#F032E6", "#BFEF45",
+    "#9A6324", "#FABED4", "#469990", "#DCBEFF",
+    "#800000", "#AAFFC3", "#000075", "#FFD8B1"
   )
   
   data$treatment <- factor(data$treatment)
